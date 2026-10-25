@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 
 #include "driver/gpio.h"
@@ -15,8 +16,7 @@
 // ====================================================
 
 #define DHT_PIN GPIO_NUM_4
-
-#define LDR_ADC_CHANNEL ADC_CHANNEL_6   // GPIO34
+#define LDR_ADC_CHANNEL ADC_CHANNEL_6  // GPIO34
 
 #define DHT_TIMEOUT_US 150
 #define DHT_BIT_TIMEOUT_US 120
@@ -332,7 +332,6 @@ static bool dht22_read(
     return success;
 }
 
-
 // ====================================================
 // INITIALISATION
 // ====================================================
@@ -418,11 +417,6 @@ void sensorTask(void *parameter)
         return;
     }
 
-    sensorData.temperature = 0.0f;
-    sensorData.humidity = 0.0f;
-    sensorData.lightLevel = 0;
-    sensorData.motionDetected = false;
-
     bool haveValidDhtReading =
         false;
 
@@ -439,13 +433,11 @@ void sensorTask(void *parameter)
         float newHumidity =
             0.0f;
 
-
         bool dhtOk =
             dht22_read(
                 &newTemperature,
                 &newHumidity
             );
-
 
         if (dhtOk)
         {

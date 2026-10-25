@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 
 #include "driver/gpio.h"
@@ -149,7 +150,7 @@ static void oled_power(bool on)
 
 static void oled_clear()
 {
-    uint8_t blank[128] = {0};
+    const uint8_t blank[128] = {0};
 
     for (int page = 0; page < 8; page++)
     {
@@ -557,11 +558,9 @@ void displayTask(void *parameter)
         lastMotionShown =
             motionDetected;
 
-
         drawPage(
             currentMode,
             sensorData
         );
-
     }
 }
