@@ -34,8 +34,23 @@ extern QueueHandle_t encoderQueue;
 // SERIAL MUTEX - Part XI
 // ====================================================
 //
-// Protects the console (UART). Every task prints diagnostics; without
-// the mutex two tasks can interleave their characters mid-line.
+// Shared resource: the console (stdout over the UART).
+// Competing tasks: all five tasks (SensorTask and MotionTask on
+// core 0; InputTask, DisplayTask and AlarmTask on core 1) and app_main.
+//
+// ESP-IDF already locks stdout for each single printf() call, so one
+// line can never be torn. What the library cannot do is keep SEVERAL
+// calls together. serialMutex does that:
+//   - serialPrintf() takes it for every line, and
+//   - serialLock()/serialUnlock() hold it across a whole multi-line
+//     report (SensorTask's measurement report), so no other task's
+//     line can land in the middle of it.
+//
+// The mutex is RECURSIVE so serialPrintf() can be called while the
+// same task already holds the lock. FreeRTOS priority inheritance
+// still applies. Keep locked sections short: other tasks that want to
+// print must wait while it is held.
+//
 // Always print through serialPrintf(), never printf() directly.
 
 extern SemaphoreHandle_t serialMutex;
@@ -106,9 +121,14 @@ extern EventGroupHandle_t systemEvents;
 // Returns false (after printing the reason) if any creation fails.
 bool rtosObjectsCreate();
 
-// printf() protected by serialMutex. Falls back to an unprotected
-// print only before the mutex exists (early in app_main).
+// printf() protected by serialMutex (one line at a time).
 void serialPrintf(const char *format, ...);
+
+// Hold the console across several serialPrintf() calls so they appear
+// as one uninterrupted block. Every serialLock() must be matched by a
+// serialUnlock() in the same task. Safe to nest.
+void serialLock();
+void serialUnlock();
 
 static inline TickType_t ms_to_ticks(uint32_t ms)
 {

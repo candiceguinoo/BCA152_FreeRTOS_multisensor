@@ -14,24 +14,33 @@ SemaphoreHandle_t serialMutex = NULL;
 
 EventGroupHandle_t systemEvents = NULL;
 
+void serialLock()
+{
+    // Before the mutex exists (early in app_main) there is only one
+    // task running, so no lock is needed.
+    if (serialMutex != NULL)
+    {
+        xSemaphoreTakeRecursive(serialMutex, portMAX_DELAY);
+    }
+}
+
+void serialUnlock()
+{
+    if (serialMutex != NULL)
+    {
+        xSemaphoreGiveRecursive(serialMutex);
+    }
+}
+
 void serialPrintf(const char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
 
-    if (
-        serialMutex != NULL &&
-        xSemaphoreTake(serialMutex, portMAX_DELAY) == pdTRUE
-    )
-    {
-        vprintf(format, args);
-        xSemaphoreGive(serialMutex);
-    }
-    else
-    {
-        vprintf(format, args);
-    }
+    serialLock();
+    vprintf(format, args);
+    serialUnlock();
 
     va_end(args);
 }
@@ -119,9 +128,12 @@ bool rtosObjectsCreate()
     // --------------------------------------------
     // CREATE SERIAL MUTEX - Part XI
     // --------------------------------------------
+    //
+    // Recursive: SensorTask holds it across a whole report while
+    // serialPrintf() takes it again for each line.
 
     serialMutex =
-        xSemaphoreCreateMutex();
+        xSemaphoreCreateRecursiveMutex();
 
     if (serialMutex == NULL)
     {

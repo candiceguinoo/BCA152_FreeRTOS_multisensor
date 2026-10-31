@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 
 #include "driver/gpio.h"
@@ -16,7 +15,8 @@
 // ====================================================
 
 #define DHT_PIN GPIO_NUM_4
-#define LDR_ADC_CHANNEL ADC_CHANNEL_6  // GPIO34
+
+#define LDR_ADC_CHANNEL ADC_CHANNEL_6   // GPIO34
 
 #define DHT_TIMEOUT_US 150
 #define DHT_BIT_TIMEOUT_US 120
@@ -332,6 +332,7 @@ static bool dht22_read(
     return success;
 }
 
+
 // ====================================================
 // INITIALISATION
 // ====================================================
@@ -433,11 +434,13 @@ void sensorTask(void *parameter)
         float newHumidity =
             0.0f;
 
+
         bool dhtOk =
             dht22_read(
                 &newTemperature,
                 &newHumidity
             );
+
 
         if (dhtOk)
         {
@@ -469,6 +472,8 @@ void sensorTask(void *parameter)
         }
 
         int raw_value = 0;
+        int reversedRaw = 0;
+        bool ldrOk = false;
 
         result =
             adc_oneshot_read(
@@ -488,7 +493,8 @@ void sensorTask(void *parameter)
 
             const int LDR_RAW_MAX = 4095;
 
-            int reversedRaw = LDR_RAW_MAX - raw_value;
+            reversedRaw = LDR_RAW_MAX - raw_value;
+            ldrOk = true;
 
             // Very low light = exactly 0%
             if (reversedRaw <= 40)
@@ -517,12 +523,6 @@ void sensorTask(void *parameter)
             if (sensorData.lightLevel > 100)
                 sensorData.lightLevel = 100;
 
-            serialPrintf(
-                "LDR Raw: %d | Reversed: %d | Light Level: %d %%\n",
-                raw_value,
-                reversedRaw,
-                sensorData.lightLevel
-            );
         }
         else
         {
@@ -531,6 +531,27 @@ void sensorTask(void *parameter)
 
         sensorData.motionDetected =
             motionDetected;
+
+        // --------------------------------------------
+        // MEASUREMENT REPORT - printed as ONE block
+        // --------------------------------------------
+        //
+        // stdout already locks each single printf() call, but the
+        // report is several calls. Holding serialMutex across all of
+        // them keeps other tasks' lines out of the middle of it.
+        // Only short, non-blocking work happens while it is held.
+
+        serialLock();
+
+        if (ldrOk)
+        {
+            serialPrintf(
+                "LDR Raw: %d | Reversed: %d | Light Level: %d %%\n",
+                raw_value,
+                reversedRaw,
+                sensorData.lightLevel
+            );
+        }
 
         serialPrintf(
             "Temperature: %.2f C\n",
@@ -570,6 +591,8 @@ void sensorTask(void *parameter)
                 "Sensor data sent to queues\n"
             );
         }
+
+        serialUnlock();
 
         vTaskDelayUntil(
             &lastWakeTime,
