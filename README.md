@@ -67,3 +67,30 @@ The project also uses FreeRTOS tasks, queues, an event group, and a mutex to man
 ```
 
 *Illustrative layout of the four pages; the real display uses a pixel font.*
+
+
+### 📜 Serial Monitor
+
+The following is an excerpt from a Wokwi run showing the alarm, system inactivity, and wake-up behavior.
+
+```text
+Alarm State: HIGH_TEMPERATURE (61.7 C)
+Buzzer: ON (2000 Hz)
+   ...
+MotionTask: NO MOTION - 15 SECOND TIMEOUT
+System entering INACTIVE mode
+EVENT_ACTIVE CLEARED
+EVENT_ALARM CLEARED - system inactive
+DisplayTask: OLED OFF - system INACTIVE
+Buzzer: OFF - system inactive
+   ...
+MotionTask: MOTION DETECTED
+EVENT_ACTIVE SET
+System entering ACTIVE mode
+EVENT_ALARM SET
+Alarm State: HIGH_TEMPERATURE (61.7 C)
+Buzzer: ON (2000 Hz)
+```
+
+The log shows that when motion is detected again, the system returns to ACTIVE mode and the alarm is re-evaluated immediately.
+
