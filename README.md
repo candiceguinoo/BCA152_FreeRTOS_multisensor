@@ -158,7 +158,7 @@ flowchart LR
 *Figure 1. System architecture showing the inputs, ESP32 processing, and outputs.*
 
 ---
-## FreeRTOS Architecture
+## 📡 FreeRTOS Architecture
 
 Five tasks, pinned to the two cores. A priority only decides who runs when several tasks on the **same core** are Ready at once, so read the ladder per core:
 
@@ -184,7 +184,7 @@ Priorities express **scheduling urgency**, not importance:
 > Measured in Wokwi: a DHT22 read takes about **4.9 ms** and a full OLED redraw about **66 to 77 ms**. That difference is exactly why the display gets the lowest priority.
 
 ---
-## Hardware / Simulated Components
+## 🔧 Hardware / Simulated Components
 
 The project uses the following components in the Wokwi simulation:
 
@@ -202,5 +202,23 @@ The project uses the following components in the Wokwi simulation:
 
 <img width="1008" height="437" alt="image" src="https://github.com/user-attachments/assets/68f4899e-9653-434a-a0ff-279dda5e3b74" />
 
-*Figure 2. The Wokwi circuit: every sensor and output is wired to a dedicated ESP32 pin (see the pin table below).*
+*Figure 2. The Wokwi circuit: every sensor and output is wired to a dedicated ESP32 pin.*
+
+---
+## 🔌 Pin Configuration
+
+The following GPIO pins are assigned to the components used in the simulation.
+
+| Component | GPIO Pin | Description |
+|---|:---:|---|
+| DHT22 | GPIO 4 | Temperature and humidity data |
+| LDR | GPIO 34 | Analog light level input |
+| PIR Sensor | GPIO 27 | Motion detection input |
+| Rotary Encoder (CLK) | GPIO 18 | Encoder clock signal |
+| Rotary Encoder (DT) | GPIO 19 | Encoder direction signal |
+| Rotary Encoder (SW) | GPIO 21 | Encoder button input |
+| OLED (SDA) | GPIO 21 | I2C data |
+| OLED (SCL) | GPIO 22 | I2C clock |
+| Buzzer | GPIO 25 | Buzzer control |
+
 
