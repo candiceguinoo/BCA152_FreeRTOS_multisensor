@@ -221,4 +221,18 @@ The following GPIO pins are assigned to the components used in the simulation.
 | OLED (SCL) | GPIO 22 | I2C clock |
 | Buzzer | GPIO 25 | Buzzer control |
 
+---
+
+## Task Design
+
+Each task handles a specific part of the system. They are assigned different priorities and CPU cores depending on their workload and responsiveness requirements.
+
+| Task | Responsibility | Trigger / Period | Priority | Core | Stack |
+|---|---|---|:---:|:---:|:---:|
+| SensorTask | Reads DHT22 and LDR data | Every 2 seconds | 2 | 0 | 6144 |
+| MotionTask | Monitors PIR and manages inactivity | Every 100 ms | 3 | 0 | 4096 |
+| InputTask | Processes rotary encoder events | Event-driven | 3 | 1 | 4096 |
+| AlarmTask | Evaluates temperature and controls buzzer | Every 250 ms | 2 | 1 | 4096 |
+| DisplayTask | Updates OLED and selected display page | Periodic / queue-driven | 1 | 1 | 4096 |
+
 
