@@ -245,3 +245,34 @@ Each task handles a specific part of the system. They are assigned different pri
 
 The tasks are pinned across the two ESP32 cores. Higher priorities help determine which ready task runs first when tasks on the same core compete for CPU time.
 
+---
+## 🔄 Inter-Task Communication
+
+The tasks communicate with one another using FreeRTOS queues and an event group. These mechanisms allow the system to exchange sensor readings, handle user input, and coordinate system states. A mutex is also used to protect shared serial output.
+
+### Communication Diagram
+
+```mermaid
+flowchart TD
+    ISR["Encoder ISR"] -->|"int8_t direction"| EQ[("encoderQueue<br/>depth 8")]
+    EQ --> IT["InputTask<br/>Core 1"]
+    IT -->|"DisplayMode"| MQ[("modeQueue<br/>depth 1")]
+    MQ --> DT["DisplayTask<br/>Core 1"]
+
+    ST["SensorTask<br/>Core 0"] -->|"SensorData"| DQ[("displayQueue<br/>depth 1")]
+    ST -->|"SensorData"| AQ[("alarmQueue<br/>depth 1")]
+    DQ --> DT
+    AQ --> AT["AlarmTask<br/>Core 1"]
+
+    MT["MotionTask<br/>Core 0"] -->|"Set / clear bits"| EG{{"systemEvents<br/>Event Group"}}
+    EG --> DT
+    EG --> IT
+    EG --> AT
+    AT -->|"Set / clear ALARM"| EG
+
+    DT --> OLED["SSD1306 OLED"]
+    AT --> BUZ["Buzzer"]
+```
+
+*Figure 3. Inter-task communication showing the queues, event group, and task connections.*
+
