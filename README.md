@@ -444,3 +444,24 @@ pio test -e native
 <text color="success" weight="medium">✅ Result: 19 out of 19 tests passed.</text>
 
 The tests also check boundary conditions to help detect errors in the system's decision logic.
+
+---
+
+## 🔍 Static Code Analysis
+
+Static code analysis was performed using cppcheck through PlatformIO to check the code for possible issues.
+
+```bash
+pio check
+```
+
+The first check found **13 minor issues and no defects**:
+
+| Finding | Result | Fix |
+|---|---|---|
+| `unusedFunction` ×10 | 🟡 False positives. Cppcheck could not detect the function calls made in other files. All flagged functions are used in the project. | Suppressed in `platformio.ini` |
+| `constVariable` (blank array in `oled_clear()`) | 🔧 Minor issue. The array was not modified. | Added `const` |
+| `unreadVariable` ×2 (in `sensorTask`) | 🔧 Minor issue. The variables were already initialized to zero. | Removed redundant initialization |
+
+After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.txt`). However, the `unusedFunction` check was suppressed, so that category is no longer checked.
+
