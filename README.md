@@ -183,3 +183,24 @@ Priorities express **scheduling urgency**, not importance:
 > [!TIP]
 > Measured in Wokwi: a DHT22 read takes about **4.9 ms** and a full OLED redraw about **66 to 77 ms**. That difference is exactly why the display gets the lowest priority.
 
+---
+## Hardware / Simulated Components
+
+The project uses the following components in the Wokwi simulation:
+
+| Component | Purpose |
+|---|---|
+| ESP32 | Main microcontroller. |
+| DHT22 | Measures temperature and humidity. |
+| LDR | Detects ambient light levels. |
+| PIR Sensor | Detects motion in the room. |
+| SSD1306 OLED | Displays sensor readings and system information. |
+| Rotary Encoder | Allows navigation between display pages. |
+| Buzzer | Provides audible alerts for temperature conditions. |
+
+> **Note:** All components were tested through the Wokwi simulation. No physical hardware was used.
+
+<img width="1008" height="437" alt="image" src="https://github.com/user-attachments/assets/68f4899e-9653-434a-a0ff-279dda5e3b74" />
+
+*Figure 2. The Wokwi circuit: every sensor and output is wired to a dedicated ESP32 pin (see the pin table below).*
+
