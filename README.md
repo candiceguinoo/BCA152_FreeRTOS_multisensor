@@ -504,6 +504,8 @@ Queues are used to pass sensor readings and user input between tasks. This helps
 
 An event group is used to share system status, such as motion detection, ACTIVE/INACTIVE state, and alarm status. This allows different tasks to respond to changes in the system.
 
+### 🔒 Mutex for Serial Output
 
+A mutex protects Serial output when multiple tasks print messages. This helps prevent their output from overlapping or becoming difficult to read.
 
 
