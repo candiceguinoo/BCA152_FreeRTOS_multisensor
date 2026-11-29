@@ -223,7 +223,7 @@ The following GPIO pins are assigned to the components used in the simulation.
 
 ---
 
-## Task Design
+## 🧵 Task Design
 
 Each task handles a specific part of the system. They are assigned different priorities and CPU cores depending on their workload and responsiveness requirements.
 
@@ -234,5 +234,14 @@ Each task handles a specific part of the system. They are assigned different pri
 | InputTask | Processes rotary encoder events | Event-driven | 3 | 1 | 4096 |
 | AlarmTask | Evaluates temperature and controls buzzer | Every 250 ms | 2 | 1 | 4096 |
 | DisplayTask | Updates OLED and selected display page | Periodic / queue-driven | 1 | 1 | 4096 |
+ 
+### Task Priorities
 
+- **MotionTask (Priority 3):** Monitors motion and manages the inactivity timer.
+- **InputTask (Priority 3):** Processes encoder events to maintain responsive page navigation.
+- **SensorTask (Priority 2):** Periodically collects temperature, humidity, and light readings.
+- **AlarmTask (Priority 2):** Evaluates temperature conditions and updates the alarm.
+- **DisplayTask (Priority 1):** Updates the OLED and has the lowest priority because display operations take longer.
+
+The tasks are pinned across the two ESP32 cores. Higher priorities help determine which ready task runs first when tasks on the same core compete for CPU time.
 
