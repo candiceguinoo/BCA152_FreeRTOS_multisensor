@@ -486,3 +486,12 @@ Functional verification was performed in Wokwi to check if the system behaves as
 
 <text color="success" weight="medium">✅ Result: 10 out of 10 functional tests passed.</text>
 
+---
+
+## 🧠 Engineering Decisions
+
+The following design choices were made to keep the system organized, responsive, and easier to maintain.
+
+### 🧵 Task Separation
+
+The system uses five FreeRTOS tasks, each handling a specific function. This allows sensor readings, motion monitoring, user input, alarm control, and display updates to operate independently.
