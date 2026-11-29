@@ -283,14 +283,14 @@ The recursive mutex is used to protect multi-line serial reports. It allows a ta
 
 ## 🔀 State Machine
 
-The system uses a state machine to manage its behavior based on motion detection and temperature conditions. It switches between ACTIVE and IDLE states, while the alarm operates independently based on temperature readings.
+The system uses a state machine to manage its behavior based on motion detection and temperature conditions. It switches between ACTIVE and INACTIVE states, while the alarm operates independently based on temperature readings.
 
 ### State Behavior
 
 | State | Behavior |
 |---|---|
 | ACTIVE | The system responds to motion, updates the display, and monitors sensor readings. |
-| IDLE | The system enters an inactive state after a period without detected motion. |
+| INACTIVE | The system enters an inactive state after a period without detected motion. |
 | ALARM | The buzzer activates when the temperature reaches the configured alarm threshold. |
 
 ### State Transitions
@@ -298,12 +298,12 @@ The system uses a state machine to manage its behavior based on motion detection
 ```mermaid
 stateDiagram-v2
     [*] --> ACTIVE
-    ACTIVE --> IDLE: No motion / inactivity timeout
-    IDLE --> ACTIVE: Motion detected
+    ACTIVE --> INACTIVE: No motion / inactivity timeout
+    INACTIVE --> ACTIVE: Motion detected
     ACTIVE --> ALARM: Temperature threshold reached
-    IDLE --> ALARM: Temperature threshold reached
+    INACTIVE --> ALARM: Temperature threshold reached
     ALARM --> ACTIVE: Temperature returns to normal / motion detected
-    ALARM --> IDLE: Temperature returns to normal / inactivity timeout
+    ALARM --> INACTIVE: Temperature returns to normal / inactivity timeout
 ```
 
 *Figure 4. State transitions based on motion, inactivity, and temperature conditions.*
@@ -491,7 +491,7 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 
 | Experiment | Change | Observed Result |
 |---|---|---|
-| 1. Remove Blocking Delay | Removed `vTaskDelay()` from MotionTask. | Core 0 became occupied, preventing SensorTask from running. The other tasks were not created, the OLED remained blank, and the watchdog reported that IDLE0 was not running. |
+| 1. Remove Blocking Delay | Removed `vTaskDelay()` from MotionTask. | Core 0 became occupied, preventing SensorTask from running. The other tasks were not created, the OLED remained blank, and the watchdog reported that INACTIVE0 was not running. |
 | 2. Increase Task Priority | Raised DisplayTask priority from 1 to 10. | InputTask experienced longer delays during input processing. However, other tasks were not completely blocked because DisplayTask spends time waiting for I2C operations. |
 | 3. Remove Mutex | Removed the mutex from `serialPrintf()`. | No overlapping or corrupted lines appeared during the 30-second test because ESP-IDF already protects individual `printf()` calls. |
 
