@@ -123,3 +123,36 @@ This project aims to help us:
 - Use `vTaskDelayUntil()` for periodic tasks and implement a simple state machine
 - Separate hardware-related code from logic and test it using PlatformIO
 - Perform static code analysis and document the project
+
+---
+## System Architecture
+
+The system uses four inputs to collect room data and user input. The ESP32 processes these inputs through its FreeRTOS tasks and controls the OLED display and buzzer.
+
+```mermaid
+flowchart LR
+    subgraph Inputs["📡 Inputs"]
+        DHT["DHT22<br/>Temperature + Humidity"]
+        LDR["LDR Module<br/>Ambient Light"]
+        PIR["PIR Sensor<br/>Motion"]
+        ENC["Rotary Encoder<br/>Page Selection"]
+    end
+
+    subgraph ESP32["🧠 ESP32 · ESP-IDF + FreeRTOS"]
+        FW["Firmware<br/>5 Tasks on 2 Cores"]
+    end
+
+    subgraph Outputs["📤 Outputs"]
+        OLED["SSD1306 OLED<br/>One Measurement at a Time"]
+        BUZ["Buzzer<br/>Temperature Alarm"]
+    end
+
+    DHT --> FW
+    LDR --> FW
+    PIR --> FW
+    ENC --> FW
+    FW --> OLED
+    FW --> BUZ
+```
+
+*Figure 1. System architecture showing the inputs, ESP32 processing, and outputs.*
