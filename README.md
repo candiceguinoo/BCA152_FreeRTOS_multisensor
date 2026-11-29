@@ -508,4 +508,14 @@ An event group is used to share system status, such as motion detection, ACTIVE/
 
 A mutex protects Serial output when multiple tasks print messages. This helps prevent their output from overlapping or becoming difficult to read.
 
+---
+
+### 💥 Fault Experiments
+
+Each experiment was intentionally performed in Wokwi to observe how changes affect task scheduling and system behavior. The original code was restored after each experiment.
+
+| Experiment | Change | Observed Result |
+|---|---|---|
+| 1. Remove Blocking Delay | Removed `vTaskDelay()` from MotionTask. | Core 0 became occupied, preventing SensorTask from running. The other tasks were not created, the OLED remained blank, and the watchdog reported that IDLE0 was not running. |
+
 
