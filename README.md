@@ -156,3 +156,19 @@ flowchart LR
 ```
 
 *Figure 1. System architecture showing the inputs, ESP32 processing, and outputs.*
+
+---
+## FreeRTOS Architecture
+
+Five tasks, pinned to the two cores. A priority only decides who runs when several tasks on the **same core** are Ready at once, so read the ladder per core:
+
+```text
+  CORE 0                          CORE 1
+  ──────                          ──────
+  priority 3   MotionTask         priority 3   InputTask
+  priority 2   SensorTask         priority 2   AlarmTask
+                                  priority 1   DisplayTask
+```
+
+
+
