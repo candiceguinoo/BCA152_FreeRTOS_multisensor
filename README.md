@@ -521,4 +521,9 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 | 3. Remove Mutex | Removed the mutex from `serialPrintf()`. | No overlapping or corrupted lines appeared during the 30-second test because ESP-IDF already protects individual `printf()` calls. |
 
 > **Note:** The third experiment showed that the mutex was not needed to protect individual print calls. Its purpose was then changed to protect multi-line reports.
-
+>
+> After each experiment, the original code was restored using the following PowerShell command:
+>
+> ```powershell
+> git restore .
+> ```
