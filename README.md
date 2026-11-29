@@ -317,4 +317,17 @@ The state machine manages system behavior based on motion and temperature, switc
 | IDLE | The system enters an inactive state after a period without detected motion. |
 | ALARM | The buzzer activates when the temperature reaches the configured alarm threshold. |
 
+### State Transitions
 
+```mermaid
+stateDiagram-v2
+    [*] --> ACTIVE
+    ACTIVE --> IDLE: No motion / inactivity timeout
+    IDLE --> ACTIVE: Motion detected
+    ACTIVE --> ALARM: Temperature threshold reached
+    IDLE --> ALARM: Temperature threshold reached
+    ALARM --> ACTIVE: Temperature returns to normal / motion detected
+    ALARM --> IDLE: Temperature returns to normal / inactivity timeout
+```
+
+*Figure 4. State transitions based on motion, inactivity, and temperature conditions.*
