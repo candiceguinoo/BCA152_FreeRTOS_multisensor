@@ -248,7 +248,7 @@ The tasks are pinned across the two ESP32 cores. Higher priorities help determin
 ---
 ## 🔄 Inter-Task Communication
 
-The tasks communicate with one another using FreeRTOS queues and an event group. These mechanisms allow the system to exchange sensor readings, handle user input, and coordinate system states. A mutex is also used to protect shared serial output.
+Tasks communicate through FreeRTOS queues and an event group to exchange sensor data, process user input, and coordinate system states. A mutex protects shared serial output.
 
 ### Communication Diagram
 
@@ -275,4 +275,15 @@ flowchart TD
 ```
 
 *Figure 3. Inter-task communication showing the queues, event group, and task connections.*
+
+### 📬 Queues
+
+| Queue | Depth | Data | Producer | Consumer |
+|---|:---:|---|---|---|
+| `displayQueue` | 1 | `SensorData` | SensorTask | DisplayTask |
+| `alarmQueue` | 1 | `SensorData` | SensorTask | AlarmTask |
+| `modeQueue` | 1 | `DisplayMode` | InputTask | DisplayTask |
+| `encoderQueue` | 8 | `int8_t` (+1 / -1) | Encoder ISR | InputTask |
+
+Depth-1 queues use `xQueueOverwrite()` to keep the latest data available, while the encoder queue has a depth of 8 to accommodate incoming events.
 
