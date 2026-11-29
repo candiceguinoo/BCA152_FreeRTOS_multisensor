@@ -305,21 +305,34 @@ The `serialMutex` protects serial output shared by multiple tasks. It prevents m
 
 ---
 
-## State Machine
+
+## 🔀 State Machine
+
+The system uses a state machine to manage its behavior based on motion detection and temperature conditions. It switches between ACTIVE and IDLE states, while the alarm operates independently based on temperature readings.
+
+### State Behavior
+
+| State | Behavior |
+|---|---|
+| ACTIVE | The system responds to motion, updates the display, and monitors sensor readings. |
+| IDLE | The system enters an inactive state after a period without detected motion. |
+| ALARM | The buzzer activates when the temperature reaches the configured alarm threshold. |
+
+### State Transitions
 
 ```mermaid
 stateDiagram-v2
-    [*] --> ACTIVE : startup
-    ACTIVE --> INACTIVE : no motion for 15 s
-    INACTIVE --> ACTIVE : PIR motion detected
-    ACTIVE --> ACTIVE : motion restarts the timer
+    [*] --> ACTIVE
+    ACTIVE --> IDLE: No motion / inactivity timeout
+    IDLE --> ACTIVE: Motion detected
+    ACTIVE --> ALARM: Temperature threshold reached
+    IDLE --> ALARM: Temperature threshold reached
+    ALARM --> ACTIVE: Temperature returns to normal / motion detected
+    ALARM --> IDLE: Temperature returns to normal / inactivity timeout
 ```
 
-*Figure 4. ACTIVE / INACTIVE state machine. The decision is made by the pure function `evaluateSystemState()`; MotionTask performs the side effects of each change.*
+*Figure 4. State transitions based on motion, inactivity, and temperature conditions.*
 
-| State | OLED | Alarm and buzzer | Encoder | Sensing and motion detection |
-|---|---|---|---|---|
-| 🟢 ACTIVE | On | Active | Active | Running |
 | 😴 INACTIVE | Off | Silenced | Ignored | Running |
 
 On entering INACTIVE, MotionTask clears `EVENT_ACTIVE`, `EVENT_MOTION` and `EVENT_ALARM`. On the first motion afterwards it sets them again, AlarmTask wakes at once and re-evaluates the newest reading, so a standing alarm resumes immediately instead of waiting for the next 2 s sensor cycle.
