@@ -170,5 +170,16 @@ Five tasks, pinned to the two cores. A priority only decides who runs when sever
                                   priority 1   DisplayTask
 ```
 
+Priorities express **scheduling urgency**, not importance:
 
+| Task | Priority | Why |
+|---|---|---|
+| ⚡ MotionTask | 3 | A few microseconds of work every 100 ms; owns the inactivity timer, so it must never wait behind sensor work |
+| 🎛️ InputTask | 3 | Serves a human; encoder events must be consumed before the 8-slot encoder queue overflows |
+| 🌡️ SensorTask | 2 | A 2 s deadline that tolerates jitter, but it should still preempt screen drawing |
+| 🔔 AlarmTask | 2 | Runs briefly per reading and should preempt a redraw so alarms are prompt |
+| 🖥️ DisplayTask | 1 | The heaviest job (a redraw takes about 72 ms) and the least time-critical, so at the lowest priority it can never delay input or alarms |
+
+> [!TIP]
+> Measured in Wokwi: a DHT22 read takes about **4.9 ms** and a full OLED redraw about **66 to 77 ms**. That difference is exactly why the display gets the lowest priority.
 
