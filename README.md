@@ -518,5 +518,5 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 |---|---|---|
 | 1. Remove Blocking Delay | Removed `vTaskDelay()` from MotionTask. | Core 0 became occupied, preventing SensorTask from running. The other tasks were not created, the OLED remained blank, and the watchdog reported that IDLE0 was not running. |
 | 2. Increase Task Priority | Raised DisplayTask priority from 1 to 10. | InputTask experienced longer delays during input processing. However, other tasks were not completely blocked because DisplayTask spends time waiting for I2C operations. |
-
+| 3. Remove Mutex | Removed the mutex from `serialPrintf()`. | No overlapping or corrupted lines appeared during the 30-second test because ESP-IDF already protects individual `printf()` calls. |
 
