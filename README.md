@@ -276,7 +276,7 @@ The MotionTask updates the motion and activity-related event bits. The AlarmTask
 
 ### 🔒 Mutex
 
-The `serialMutex` protects serial output shared by multiple tasks. It prevents messages from different tasks from overlapping or becoming difficult to read when printed to the console.
+The recursive mutex is used to protect multi-line serial reports. It allows a task to print several related messages without other tasks interrupting the report.
 
 ---
 
