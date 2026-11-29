@@ -109,3 +109,17 @@ The log shows that when motion is detected again, the system returns to ACTIVE m
 - 📬 Inter-task communication using queues, an event group, and a recursive mutex
 - 🧪 19 unit tests running on a PC
 - 🔍 Static code analysis using cppcheck
+
+---
+## Learning Objectives
+
+This project aims to help us:
+
+- Create an ESP-IDF project using PlatformIO and run it in Wokwi
+- Work with sensors and actuators such as DHT22, ADC, PIR, rotary encoder, OLED, and buzzer
+- Organize code into modules and create FreeRTOS tasks
+- Understand task priorities and different task states
+- Use queues, mutexes, and event groups for task communication and synchronization
+- Use `vTaskDelayUntil()` for periodic tasks and implement a simple state machine
+- Separate hardware-related code from logic and test it using PlatformIO
+- Perform static code analysis and document the project
