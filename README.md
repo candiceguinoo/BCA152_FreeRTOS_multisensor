@@ -399,3 +399,26 @@ pio run
 
 This compiles the project using the `esp32dev` environment and ESP-IDF. The first build may take several minutes as PlatformIO downloads the required tools. The compiled firmware is stored in `.pio/build/esp32dev/`.
 
+---
+
+## 🖥️ Running the Wokwi Simulation
+
+1. Build the project using `pio run`.
+2. In VS Code, press `F1` and select **Wokwi: Start Simulator**.
+3. Open the Serial Monitor in the Wokwi panel to view the system logs.
+
+### Testing the Simulated Components
+
+| Component | Simulation Action |
+|---|---|
+| 🚶 PIR | Click the PIR and select **Simulate motion**. |
+| 🌡️ DHT22 | Adjust the temperature and humidity sliders. |
+| 💡 LDR | Adjust the light level slider. |
+| 🎛️ Rotary Encoder | Rotate using the arrows to navigate display pages. |
+| 🔔 Buzzer | Set the temperature above 30 °C or below 18 °C to trigger the alarm. |
+| 😴 Inactivity | Leave the PIR inactive for 15 seconds. |
+
+<img width="1013" height="472" alt="image" src="https://github.com/user-attachments/assets/a2ab033a-a084-4398-98a1-8009c1423e36" />
+
+*Figure 5. Multisensor system running in the Wokwi simulation.*
+
