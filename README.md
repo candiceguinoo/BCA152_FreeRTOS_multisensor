@@ -539,3 +539,21 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 - ⚙️ Allow users to adjust temperature limits and inactivity timeout.
 - 🛠️ Test the system on real hardware and compare its performance with Wokwi.
 - 🤖 Automate unit tests and static code analysis using GitHub Actions.
+
+---
+## 📚 References and Acknowledgments
+
+- Espressif, *ESP-IDF Programming Guide* for FreeRTOS, GPIO, ADC, LEDC, I2C, and Serial Output.
+- *FreeRTOS Kernel Documentation* for tasks, queues, event groups, mutexes, and `vTaskDelayUntil()`.
+- PlatformIO documentation for Unit Testing and Static Code Analysis.
+- [Unity Test Framework](https://github.com/ThrowTheSwitch/Unity)
+- Wokwi documentation for the ESP32, DHT22, SSD1306 OLED, KY-040 rotary encoder, and PIR sensor.
+- Course materials for BCA152 Microcontrollers, Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+**Acknowledgments:** Thanks to our course instructor for the laboratory specification. AI assistance (Claude, by Anthropic) was used for design discussions, code review, test design, and documentation drafting. All code was built, run, tested, and verified by the author.
+
+<div align="center">
+
+⭐ *Built for BCA152 · Simulated on Wokwi · Scheduled by FreeRTOS* ⭐
+
+</div>
