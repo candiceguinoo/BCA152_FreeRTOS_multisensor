@@ -287,3 +287,19 @@ flowchart TD
 
 Depth-1 queues use `xQueueOverwrite()` to keep the latest data available, while the encoder queue has a depth of 8 to accommodate incoming events.
 
+### 🚦 Event Group
+
+The `systemEvents` event group is used to communicate system conditions between tasks.
+
+| Event Bit | Purpose |
+|---|---|
+| `EVENT_ACTIVE` | Indicates that the system is in the ACTIVE state. |
+| `EVENT_MOTION` | Indicates detected motion. |
+| `EVENT_ALARM` | Indicates an active temperature alarm. |
+
+The MotionTask updates the motion and activity-related event bits. The AlarmTask updates the alarm bit, while other tasks use these event bits to determine how the system should behave.
+
+### 🔒 Mutex
+
+The `serialMutex` protects serial output shared by multiple tasks. It prevents messages from different tasks from overlapping or becoming difficult to read when printed to the console.
+
