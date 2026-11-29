@@ -42,6 +42,7 @@
 
 > The badges and test results reflect the last verified run, not live CI results.
 
+---
 ## Project Overview
 
 The device monitors temperature, humidity, light, and motion, displaying the readings on a 128x64 OLED. The rotary encoder allows users to switch between the four display pages. The buzzer activates when the temperature goes below 18°C or above 30°C.
@@ -94,3 +95,17 @@ Buzzer: ON (2000 Hz)
 
 The log shows that when motion is detected again, the system returns to ACTIVE mode and the alarm is re-evaluated immediately.
 
+---
+## Features
+
+- 🌡️ Temperature and humidity monitoring every 2 seconds using `vTaskDelayUntil()`
+- 💡 Light level monitoring using an LDR, mapped to 0–100%
+- 🚶 Motion detection using a PIR sensor, checked every 100 ms
+- 🖥️ OLED display showing one measurement page at a time
+- 🎛️ Rotary encoder for switching between pages in both directions
+- 🔔 Temperature alarm with two buzzer pitches, updated every 250 ms
+- 😴 ACTIVE / INACTIVE state machine with a 15-second timeout and wake-up on motion
+- ⚙️ Five FreeRTOS tasks pinned across two cores with assigned priorities
+- 📬 Inter-task communication using queues, an event group, and a recursive mutex
+- 🧪 19 unit tests running on a PC
+- 🔍 Static code analysis using cppcheck
