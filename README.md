@@ -387,3 +387,15 @@ To get started with the project, make sure the following tools are installed:
 
 Once the tools are installed, open the project folder in VS Code to proceed with building and running the simulation.
 
+---
+
+## 🔨 Building the Project
+
+Build the firmware using PlatformIO in the VS Code terminal:
+
+```bash
+pio run
+```
+
+This compiles the project using the `esp32dev` environment and ESP-IDF. The first build may take several minutes as PlatformIO downloads the required tools. The compiled firmware is stored in `.pio/build/esp32dev/`.
+
