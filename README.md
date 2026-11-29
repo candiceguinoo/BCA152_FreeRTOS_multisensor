@@ -26,23 +26,6 @@
 </div>
 
 ---
-
-## ⚡ At a Glance
-
-| | |
-|---|---|
-| **Microcontroller** | Dual-core ESP32 using ESP-IDF 6.0.1 and FreeRTOS |
-| **Sensors** | DHT22, LDR, and PIR |
-| **Display** | SSD1306 OLED, 128x64 |
-| **Navigation** | Rotary encoder for changing display pages |
-| **Alarm** | Buzzer with two frequencies for temperature warnings |
-| **Inactivity** | Enters INACTIVE mode after 15 seconds without motion |
-| **Testing** | 19 unit tests and 10 functional tests passed |
-| **Code Analysis** | cppcheck reported no defects after fixes |
-
-> The badges and test results reflect the last verified run, not live CI results.
-
----
 ## 📌 Project Overview
 
 The device monitors temperature, humidity, light, and motion, displaying the readings on a 128x64 OLED. The rotary encoder allows users to switch between the four display pages. The buzzer activates when the temperature goes below 18°C or above 30°C.
