@@ -143,7 +143,7 @@ flowchart LR
 ---
 ## 📡 FreeRTOS Architecture
 
-Five tasks, pinned to the two cores. A priority only decides who runs when several tasks on the **same core** are Ready at once, so read the ladder per core:
+Five tasks are pinned to the two cores. A priority only decides which task runs when several tasks on the **same core** are Ready at once, so read the ladder per core:
 
 ```text
   CORE 0                          CORE 1
