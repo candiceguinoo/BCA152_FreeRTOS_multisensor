@@ -527,3 +527,15 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 > ```powershell
 > git restore .
 > ```
+
+---
+## 🚀 Future Improvements
+
+- 🧩 Add a dedicated **StateTask** to manage the ACTIVE/INACTIVE state instead of shared variables.
+- 🔌 Replace the legacy I2C driver with the newer `i2c_master` driver.
+- 🎚️ Add debouncing to the encoder and fix its button wiring.
+- 📏 Calibrate the LDR to measure light in lux.
+- 🔋 Reduce power consumption while INACTIVE using light sleep and PIR wake-up.
+- ⚙️ Allow users to adjust temperature limits and inactivity timeout.
+- 🛠️ Test the system on real hardware and compare its performance with Wokwi.
+- 🤖 Automate unit tests and static code analysis using GitHub Actions.
