@@ -465,3 +465,24 @@ The first check found **13 minor issues and no defects**:
 
 After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.txt`). However, the `unusedFunction` check was suppressed, so that category is no longer checked.
 
+---
+
+## ✅ Functional Verification
+
+Functional verification was performed in Wokwi to check if the system behaves as expected when different inputs and conditions are tested.
+
+| Test | Expected Behavior | Result |
+|---|---|:---:|
+| Temperature | The displayed temperature updates when the input changes. | ✅ PASS |
+| Humidity | The displayed humidity updates when the input changes. | ✅ PASS |
+| Light Level | The light reading changes when the input is adjusted. | ✅ PASS |
+| Encoder (Clockwise) | The display moves to the next page. | ✅ PASS |
+| Encoder (Counter-clockwise) | The display moves to the previous page. | ✅ PASS |
+| High Temperature | The alarm activates when the temperature goes above 30 °C. | ✅ PASS |
+| Normal Temperature | The alarm stops when the temperature returns to normal. | ✅ PASS |
+| Motion Detection | The system becomes ACTIVE when motion is detected. | ✅ PASS |
+| Inactivity | The system becomes INACTIVE after 15 seconds without motion. | ✅ PASS |
+| Wake-up | The system returns to ACTIVE when motion is detected while INACTIVE. | ✅ PASS |
+
+<text color="success" weight="medium">✅ Result: 10 out of 10 functional tests passed.</text>
+
