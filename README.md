@@ -500,5 +500,10 @@ The system uses five FreeRTOS tasks, each handling a specific function. This all
 
 Queues are used to pass sensor readings and user input between tasks. This helps tasks share information without directly depending on each other's operations.
 
+### ⚡ Event Group
+
+An event group is used to share system status, such as motion detection, ACTIVE/INACTIVE state, and alarm status. This allows different tasks to respond to changes in the system.
+
+
 
 
