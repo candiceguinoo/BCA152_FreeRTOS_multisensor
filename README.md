@@ -333,6 +333,39 @@ stateDiagram-v2
 
 *Figure 4. State transitions based on motion, inactivity, and temperature conditions.*
 
-| 😴 INACTIVE | Off | Silenced | Ignored | Running |
+---
+## Repository Structure
 
-On entering INACTIVE, MotionTask clears `EVENT_ACTIVE`, `EVENT_MOTION` and `EVENT_ALARM`. On the first motion afterwards it sets them again, AlarmTask wakes at once and re-evaluates the newest reading, so a standing alarm resumes immediately instead of waiting for the next 2 s sensor cycle.
+The project is organized into folders for the source code, configuration, simulation, and testing files.
+
+```text
+.
+├── include/
+│   ├── alarm.h            AlarmState, evaluateTemperature(), alarmTask()
+│   ├── display.h          displayTask()
+│   ├── input.h            DisplayMode, nextDisplayMode(), previousDisplayMode(), inputTask()
+│   ├── motion.h           motionTask()
+│   ├── rtos_objects.h     queues, event group, serial mutex, priorities
+│   ├── sensors.h          SensorData, sensorTask()
+│   └── system_state.h     SystemState, evaluateSystemState()
+├── src/
+│   ├── main.cpp           hardware init, object creation, task creation
+│   ├── alarm.cpp          alarm decision logic + buzzer driver + AlarmTask
+│   ├── display.cpp        OLED driver, font, page drawing, DisplayTask
+│   ├── input.cpp          page navigation + encoder ISR + InputTask
+│   ├── motion.cpp         PIR handling + MotionTask
+│   ├── rtos_objects.cpp   RTOS objects and serial output helpers
+│   ├── sensors.cpp        DHT22 driver, LDR conversion, SensorTask
+│   └── system_state.cpp   ACTIVE/INACTIVE decision logic
+├── test/
+│   ├── test_alarm/
+│   ├── test_navigation/
+│   └── test_system_state/
+├── docs/
+│   ├── images/            screenshots used in this README
+│   └── pio-check-after.txt
+├── platformio.ini
+├── diagram.json           Wokwi circuit
+├── wokwi.toml             Wokwi project configuration
+└── README.md
+```
