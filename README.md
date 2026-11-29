@@ -495,3 +495,10 @@ The following design choices were made to keep the system organized, responsive,
 ### 🧵 Task Separation
 
 The system uses five FreeRTOS tasks, each handling a specific function. This allows sensor readings, motion monitoring, user input, alarm control, and display updates to operate independently.
+
+### 📬 Queue-Based Communication
+
+Queues are used to pass sensor readings and user input between tasks. This helps tasks share information without directly depending on each other's operations.
+
+
+
