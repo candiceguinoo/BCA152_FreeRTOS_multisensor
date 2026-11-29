@@ -369,3 +369,21 @@ The project is organized into folders for the source code, configuration, simula
 ├── wokwi.toml             Wokwi project configuration
 └── README.md
 ```
+---
+
+## 🚀 Getting Started
+
+To get started with the project, make sure the following tools are installed:
+
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [PlatformIO IDE Extension](https://platformio.org/install/ide?install=vscode)
+- [Wokwi Simulator](https://wokwi.com/)
+
+### Prerequisites
+
+1. Install Visual Studio Code.
+2. Install the PlatformIO IDE extension in VS Code.
+3. Set up Wokwi for ESP32 simulation.
+
+Once the tools are installed, open the project folder in VS Code to proceed with building and running the simulation.
+
