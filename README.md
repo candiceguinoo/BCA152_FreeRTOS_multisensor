@@ -422,3 +422,25 @@ This compiles the project using the `esp32dev` environment and ESP-IDF. The firs
 
 *Figure 5. Multisensor system running in the Wokwi simulation.*
 
+---
+## 🧪 Unit Testing
+
+Unit tests are run on the host PC using PlatformIO's native environment and the Unity testing framework.
+
+```bash
+pio test -e native
+```
+
+> **Note:** Use `-e native` to run the tests on the PC instead of the ESP32 environment.
+
+### Test Coverage
+
+| Test Suite | Tests | Coverage |
+|---|:---:|---|
+| `test_alarm` | 6 | Temperature thresholds and boundary values. |
+| `test_navigation` | 6 | Page navigation, transitions, and wraparound. |
+| `test_system_state` | 7 | ACTIVE/INACTIVE conditions, motion, and timeout behavior. |
+
+<text color="success" weight="medium">✅ Result: 19 out of 19 tests passed.</text>
+
+The tests also check boundary conditions to help detect errors in the system's decision logic.
