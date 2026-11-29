@@ -303,3 +303,18 @@ The MotionTask updates the motion and activity-related event bits. The AlarmTask
 
 The `serialMutex` protects serial output shared by multiple tasks. It prevents messages from different tasks from overlapping or becoming difficult to read when printed to the console.
 
+---
+
+## 🔀 State Machine
+
+The state machine manages system behavior based on motion and temperature, switching between ACTIVE and IDLE while handling temperature alarms independently.
+
+### State Behavior
+
+| State | Behavior |
+|---|---|
+| ACTIVE | The system responds to motion, updates the display, and monitors sensor readings. |
+| IDLE | The system enters an inactive state after a period without detected motion. |
+| ALARM | The buzzer activates when the temperature reaches the configured alarm threshold. |
+
+
