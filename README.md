@@ -520,3 +520,5 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 | 2. Increase Task Priority | Raised DisplayTask priority from 1 to 10. | InputTask experienced longer delays during input processing. However, other tasks were not completely blocked because DisplayTask spends time waiting for I2C operations. |
 | 3. Remove Mutex | Removed the mutex from `serialPrintf()`. | No overlapping or corrupted lines appeared during the 30-second test because ESP-IDF already protects individual `printf()` calls. |
 
+> **Note:** The third experiment showed that the mutex was not needed to protect individual print calls. Its purpose was then changed to protect multi-line reports.
+
