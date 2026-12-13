@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌡️ FreeRTOS Real-Time Multisensor Room Monitor
+# FreeRTOS Real-Time Multisensor Room Monitor
 
 ![ESP32](https://img.shields.io/badge/ESP32-dual%20core-E7352C?logo=espressif&logoColor=white)
 ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-6.0.1-E7352C?logo=espressif&logoColor=white)
@@ -21,12 +21,12 @@
 [Decisions](#engineering-decisions) ·
 [Limits](#limitations)
 
-⭐ *Built for BCA152 · simulated on Wokwi · scheduled by FreeRTOS* ⭐
+*Built for BCA152 · simulated on Wokwi · scheduled by FreeRTOS*
 
 </div>
 
 ---
-## 📌 Project Overview
+## Project Overview
 
 The device monitors temperature, humidity, light, and motion, displaying the readings on a 128x64 OLED. The rotary encoder allows users to switch between the four display pages. The buzzer activates when the temperature goes below 18°C or above 30°C.
 
@@ -36,7 +36,7 @@ The project also uses FreeRTOS tasks, queues, an event group, and a mutex to man
 
 > **Note:** The system was developed and tested using the Wokwi simulator. No physical hardware was used.
 
-### 👀 OLED Display
+### OLED Display
 
 ```text
  TEMPERATURE            HUMIDITY               LIGHT                  MOTION
@@ -53,7 +53,7 @@ The project also uses FreeRTOS tasks, queues, an event group, and a mutex to man
 *Illustrative layout of the four pages; the real display uses a pixel font.*
 
 
-### 📜 Serial Monitor
+### Serial Monitor
 
 The following is an excerpt from a Wokwi run showing the alarm, system inactivity, and wake-up behavior.
 
@@ -79,7 +79,7 @@ Buzzer: ON (2000 Hz)
 The log shows that when motion is detected again, the system returns to ACTIVE mode and the alarm is re-evaluated immediately.
 
 ---
-## ✨ Features
+## Features
 
 - Temperature and humidity monitoring every 2 seconds using `vTaskDelayUntil()`
 - Light level monitoring using an LDR, mapped to 0–100%
@@ -94,7 +94,7 @@ The log shows that when motion is detected again, the system returns to ACTIVE m
 - Static code analysis using cppcheck
 
 ---
-## 🎯 Learning Objectives
+## Learning Objectives
 
 This project aims to help us:
 
@@ -108,7 +108,7 @@ This project aims to help us:
 - Perform static code analysis and document the project
 
 ---
-## 🏗️ System Architecture
+## System Architecture
 
 The system uses four inputs to collect room data and user input. The ESP32 processes these inputs through its FreeRTOS tasks and controls the OLED display and buzzer.
 
@@ -121,11 +121,11 @@ flowchart LR
         ENC["Rotary Encoder<br/>Page Selection"]
     end
 
-    subgraph ESP32["🧠 ESP32 · ESP-IDF + FreeRTOS"]
+    subgraph ESP32["ESP32 · ESP-IDF + FreeRTOS"]
         FW["Firmware<br/>5 Tasks on 2 Cores"]
     end
 
-    subgraph Outputs["📤 Outputs"]
+    subgraph Outputs["Outputs"]
         OLED["SSD1306 OLED<br/>One Measurement at a Time"]
         BUZ["Buzzer<br/>Temperature Alarm"]
     end
@@ -141,7 +141,7 @@ flowchart LR
 *Figure 1. System architecture showing the inputs, ESP32 processing, and outputs.*
 
 ---
-## 📡 FreeRTOS Architecture
+## FreeRTOS Architecture
 
 Five tasks are pinned to the two cores. A priority only decides which task runs when several tasks on the **same core** are Ready at once, so read the ladder per core:
 
@@ -157,11 +157,11 @@ Priorities express **scheduling urgency**, not importance:
 
 | Task | Priority | Why |
 |---|---|---|
-| ⚡ MotionTask | 3 | A few microseconds of work every 100 ms; owns the inactivity timer, so it must never wait behind sensor work |
-| 🎛️ InputTask | 3 | Serves a human; encoder events must be consumed before the 8-slot encoder queue overflows |
-| 🌡️ SensorTask | 2 | A 2 s deadline that tolerates jitter, but it should still preempt screen drawing |
-| 🔔 AlarmTask | 2 | Runs briefly per reading and should preempt a redraw so alarms are prompt |
-| 🖥️ DisplayTask | 1 | The heaviest job (a redraw takes about 72 ms) and the least time-critical, so at the lowest priority it can never delay input or alarms |
+| MotionTask | 3 | A few microseconds of work every 100 ms; owns the inactivity timer, so it must never wait behind sensor work |
+| InputTask | 3 | Serves a human; encoder events must be consumed before the 8-slot encoder queue overflows |
+| SensorTask | 2 | A 2 s deadline that tolerates jitter, but it should still preempt screen drawing |
+| AlarmTask | 2 | Runs briefly per reading and should preempt a redraw so alarms are prompt |
+| DisplayTask | 1 | The heaviest job (a redraw takes about 72 ms) and the least time-critical, so at the lowest priority it can never delay input or alarms |
 
 > [!TIP]
 > Measured in Wokwi: a DHT22 read takes about **4.9 ms** and a full OLED redraw about **66 to 77 ms**. That difference is exactly why the display gets the lowest priority.
@@ -188,7 +188,7 @@ The project uses the following components in the Wokwi simulation:
 *Figure 2. The Wokwi circuit: every sensor and output is wired to a dedicated ESP32 pin.*
 
 ---
-## 🔌 Pin Configuration
+## Pin Configuration
 
 The following GPIO pins are assigned to the components used in the simulation.
 
@@ -206,7 +206,7 @@ The following GPIO pins are assigned to the components used in the simulation.
 
 ---
 
-## 🧵 Task Design
+## Task Design
 
 Each task handles a specific part of the system. They are assigned different priorities and CPU cores depending on their workload and responsiveness requirements.
 
@@ -221,7 +221,7 @@ Each task handles a specific part of the system. They are assigned different pri
 Each task is assigned a priority and core based on its role in the system. The priority levels and their reasoning are discussed in the [FreeRTOS Architecture](#-freertos-architecture) section.
 
 ---
-## 🔄 Inter-Task Communication
+## Inter-Task Communication
 
 Tasks communicate through FreeRTOS queues and an event group to exchange sensor data, process user input, and coordinate system states. A mutex protects shared serial output.
 
@@ -251,7 +251,7 @@ flowchart TD
 
 *Figure 3. Inter-task communication showing the queues, event group, and task connections.*
 
-### 📬 Queues
+### Queues
 
 | Queue | Depth | Data | Producer | Consumer |
 |---|:---:|---|---|---|
@@ -262,7 +262,7 @@ flowchart TD
 
 Depth-1 queues use `xQueueOverwrite()` to keep the latest data available, while the encoder queue has a depth of 8 to accommodate incoming events.
 
-### 🚦 Event Group
+### Event Group
 
 The `systemEvents` event group is used to communicate system conditions between tasks.
 
@@ -274,14 +274,14 @@ The `systemEvents` event group is used to communicate system conditions between 
 
 The MotionTask updates the motion and activity-related event bits. The AlarmTask updates the alarm bit, while other tasks use these event bits to determine how the system should behave.
 
-### 🔒 Mutex
+### Mutex
 
 The recursive mutex is used to protect multi-line serial reports. It allows a task to print several related messages without other tasks interrupting the report.
 
 ---
 
 
-## 🔀 State Machine
+## State Machine
 
 The system uses a state machine to manage its behavior based on motion detection and temperature conditions. It switches between ACTIVE and INACTIVE states, while the alarm operates independently based on temperature readings.
 
@@ -346,7 +346,7 @@ The project is organized into folders for the source code, configuration, simula
 ```
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 To get started with the project, make sure the following tools are installed:
 
@@ -364,7 +364,7 @@ Once the tools are installed, open the project folder in VS Code to proceed with
 
 ---
 
-## 🔨 Building the Project
+## Building the Project
 
 Build the firmware using PlatformIO in the VS Code terminal:
 
@@ -376,7 +376,7 @@ This compiles the project using the `esp32dev` environment and ESP-IDF. The firs
 
 ---
 
-## 🖥️ Running the Wokwi Simulation
+## Running the Wokwi Simulation
 
 1. Build the project using `pio run`.
 2. In VS Code, press `F1` and select **Wokwi: Start Simulator**.
@@ -386,19 +386,19 @@ This compiles the project using the `esp32dev` environment and ESP-IDF. The firs
 
 | Component | Simulation Action |
 |---|---|
-| 🚶 PIR | Click the PIR and select **Simulate motion**. |
-| 🌡️ DHT22 | Adjust the temperature and humidity sliders. |
-| 💡 LDR | Adjust the light level slider. |
-| 🎛️ Rotary Encoder | Rotate using the arrows to navigate display pages. |
-| 🔔 Buzzer | Set the temperature above 30 °C or below 18 °C to trigger the alarm. |
-| 😴 Inactivity | Leave the PIR inactive for 15 seconds. |
+| PIR | Click the PIR and select **Simulate motion**. |
+| DHT22 | Adjust the temperature and humidity sliders. |
+| LDR | Adjust the light level slider. |
+| Rotary Encoder | Rotate using the arrows to navigate display pages. |
+| Buzzer | Set the temperature above 30 °C or below 18 °C to trigger the alarm. |
+| Inactivity | Leave the PIR inactive for 15 seconds. |
 
 <img width="1013" height="472" alt="image" src="https://github.com/user-attachments/assets/a2ab033a-a084-4398-98a1-8009c1423e36" />
 
 *Figure 5. Multisensor system running in the Wokwi simulation.*
 
 ---
-## 🧪 Unit Testing
+## Unit Testing
 
 Unit tests are run on the host PC using PlatformIO's native environment and the Unity testing framework.
 
@@ -416,13 +416,13 @@ pio test -e native
 | `test_navigation` | 6 | Page navigation, transitions, and wraparound. |
 | `test_system_state` | 7 | ACTIVE/INACTIVE conditions, motion, and timeout behavior. |
 
-<text color="success" weight="medium">✅ Result: 19 out of 19 tests passed.</text>
+<text color="success" weight="medium"> Result: 19 out of 19 tests passed.</text>
 
 The tests also check boundary conditions to help detect errors in the system's decision logic.
 
 ---
 
-## 🔍 Static Code Analysis
+## Static Code Analysis
 
 Static code analysis was performed using cppcheck through PlatformIO to check the code for possible issues.
 
@@ -434,7 +434,7 @@ The first check found **13 minor issues and no defects**:
 
 | Finding | Result | Fix |
 |---|---|---|
-| `unusedFunction` ×10 | 🟡 False positives. Cppcheck could not detect the function calls made in other files. All flagged functions are used in the project. | Suppressed in `platformio.ini` |
+| `unusedFunction` ×10 | False positives. Cppcheck could not detect the function calls made in other files. All flagged functions are used in the project. | Suppressed in `platformio.ini` |
 | `constVariable` (blank array in `oled_clear()`) | 🔧 Minor issue. The array was not modified. | Added `const` |
 | `unreadVariable` ×2 (in `sensorTask`) | 🔧 Minor issue. The variables were already initialized to zero. | Removed redundant initialization |
 
@@ -442,50 +442,50 @@ After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.t
 
 ---
 
-## ✅ Functional Verification
+## Functional Verification
 
 Functional verification was performed in Wokwi to check if the system behaves as expected when different inputs and conditions are tested.
 
 | Test | Expected Behavior | Result |
 |---|---|:---:|
-| Temperature | The displayed temperature updates when the input changes. | ✅ PASS |
-| Humidity | The displayed humidity updates when the input changes. | ✅ PASS |
-| Light Level | The light reading changes when the input is adjusted. | ✅ PASS |
-| Encoder (Clockwise) | The display moves to the next page. | ✅ PASS |
-| Encoder (Counter-clockwise) | The display moves to the previous page. | ✅ PASS |
-| High Temperature | The alarm activates when the temperature goes above 30 °C. | ✅ PASS |
-| Normal Temperature | The alarm stops when the temperature returns to normal. | ✅ PASS |
-| Motion Detection | The system becomes ACTIVE when motion is detected. | ✅ PASS |
-| Inactivity | The system becomes INACTIVE after 15 seconds without motion. | ✅ PASS |
-| Wake-up | The system returns to ACTIVE when motion is detected while INACTIVE. | ✅ PASS |
+| Temperature | The displayed temperature updates when the input changes. | PASS |
+| Humidity | The displayed humidity updates when the input changes. | PASS |
+| Light Level | The light reading changes when the input is adjusted. | PASS |
+| Encoder (Clockwise) | The display moves to the next page. | PASS |
+| Encoder (Counter-clockwise) | The display moves to the previous page. | PASS |
+| High Temperature | The alarm activates when the temperature goes above 30 °C. | PASS |
+| Normal Temperature | The alarm stops when the temperature returns to normal. | PASS |
+| Motion Detection | The system becomes ACTIVE when motion is detected. | PASS |
+| Inactivity | The system becomes INACTIVE after 15 seconds without motion. | PASS |
+| Wake-up | The system returns to ACTIVE when motion is detected while INACTIVE. | PASS |
 
-<text color="success" weight="medium">✅ Result: 10 out of 10 functional tests passed.</text>
+<text color="success" weight="medium"> Result: 10 out of 10 functional tests passed.</text>
 
 ---
 
-## 🧠 Engineering Decisions
+##  Engineering Decisions
 
 The following design choices were made to keep the system organized, responsive, and easier to maintain.
 
-### 🧵 Task Separation
+### Task Separation
 
 The system uses five FreeRTOS tasks, each handling a specific function. This allows sensor readings, motion monitoring, user input, alarm control, and display updates to operate independently.
 
-### 📬 Queue-Based Communication
+### Queue-Based Communication
 
 Queues are used to pass sensor readings and user input between tasks. This helps tasks share information without directly depending on each other's operations.
 
-### ⚡ Event Group
+### Event Group
 
 An event group is used to share system status, such as motion detection, ACTIVE/INACTIVE state, and alarm status. This allows different tasks to respond to changes in the system.
 
-### 🔒 Mutex for Serial Output
+### Mutex for Serial Output
 
 A mutex protects Serial output when multiple tasks print messages. This helps prevent their output from overlapping or becoming difficult to read.
 
 ---
 
-### 💥 Fault Experiments
+### Fault Experiments
 
 Each experiment was intentionally performed in Wokwi to observe how changes affect task scheduling and system behavior. The original code was restored after each experiment.
 
@@ -504,19 +504,19 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 > ```
 
 ---
-## 🚀 Future Improvements
+## Future Improvements
 
-- 🧩 Add a dedicated **StateTask** to manage the ACTIVE/INACTIVE state instead of shared variables.
-- 🔌 Replace the legacy I2C driver with the newer `i2c_master` driver.
-- 🎚️ Add debouncing to the encoder and fix its button wiring.
-- 📏 Calibrate the LDR to measure light in lux.
-- 🔋 Reduce power consumption while INACTIVE using light sleep and PIR wake-up.
-- ⚙️ Allow users to adjust temperature limits and inactivity timeout.
-- 🛠️ Test the system on real hardware and compare its performance with Wokwi.
-- 🤖 Automate unit tests and static code analysis using GitHub Actions.
+- Add a dedicated **StateTask** to manage the ACTIVE/INACTIVE state instead of shared variables.
+- Replace the legacy I2C driver with the newer `i2c_master` driver.
+- Add debouncing to the encoder and fix its button wiring.
+- Calibrate the LDR to measure light in lux.
+- Reduce power consumption while INACTIVE using light sleep and PIR wake-up.
+- Allow users to adjust temperature limits and inactivity timeout.
+- Test the system on real hardware and compare its performance with Wokwi.
+- Automate unit tests and static code analysis using GitHub Actions.
 
 ---
-## 📚 References and Acknowledgments
+## References and Acknowledgments
 
 - Espressif, *ESP-IDF Programming Guide* for FreeRTOS, GPIO, ADC, LEDC, I2C, and Serial Output.
 - *FreeRTOS Kernel Documentation* for tasks, queues, event groups, mutexes, and `vTaskDelayUntil()`.
@@ -529,6 +529,6 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 
 <div align="center">
 
-⭐ *Built for BCA152 · Simulated on Wokwi · Scheduled by FreeRTOS* ⭐
+*Built for BCA152 · Simulated on Wokwi · Scheduled by FreeRTOS*
 
 </div>
