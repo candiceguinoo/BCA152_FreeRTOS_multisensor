@@ -115,7 +115,8 @@ The system uses four inputs to collect room data and user input. The ESP32 proce
 
 ```mermaid
 flowchart LR
-    subgraph Inputs["📡 Inputs"]
+    subgraph Inputs["Inputs"]
+        direction TB
         DHT["DHT22<br/>Temperature + Humidity"]
         LDR["LDR Module<br/>Ambient Light"]
         PIR["PIR Sensor<br/>Motion"]
@@ -127,6 +128,7 @@ flowchart LR
     end
 
     subgraph Outputs["Outputs"]
+        direction TB
         OLED["SSD1306 OLED<br/>One Measurement at a Time"]
         BUZ["Buzzer<br/>Temperature Alarm"]
     end
@@ -230,24 +232,25 @@ Tasks communicate through FreeRTOS queues and an event group to exchange sensor 
 ### Communication Diagram
 
 ```mermaid
-flowchart TD
-    ISR["Encoder ISR"] -->|"int8_t direction"| EQ[("encoderQueue<br/>depth 8")]
-    EQ --> IT["InputTask<br/>Core 1"]
-    IT -->|"DisplayMode"| MQ[("modeQueue<br/>depth 1")]
-    MQ --> DT["DisplayTask<br/>Core 1"]
+flowchart LR
+    ISR["Encoder ISR"] --> EQ[("encoderQueue")]
+    EQ --> IT["InputTask"]
 
-    ST["SensorTask<br/>Core 0"] -->|"SensorData"| DQ[("displayQueue<br/>depth 1")]
-    ST -->|"SensorData"| AQ[("alarmQueue<br/>depth 1")]
-    DQ --> DT
-    AQ --> AT["AlarmTask<br/>Core 1"]
+    ST["SensorTask"] --> DQ[("displayQueue")]
+    ST --> AQ[("alarmQueue")]
 
-    MT["MotionTask<br/>Core 0"] -->|"Set / clear bits"| EG{{"systemEvents<br/>Event Group"}}
-    EG --> DT
-    EG --> IT
-    EG --> AT
-    AT -->|"Set / clear ALARM"| EG
+    DQ --> DT["DisplayTask"]
+    AQ --> AT["AlarmTask"]
 
-    DT --> OLED["SSD1306 OLED"]
+    MT["MotionTask"] <--> EG{{"systemEvents<br/>Event Group"}}
+    EG <--> IT
+    EG <--> DT
+    EG <--> AT
+
+    IT --> MQ[("modeQueue")]
+    MQ --> DT
+
+    DT --> OLED["OLED"]
     AT --> BUZ["Buzzer"]
 ```
 
