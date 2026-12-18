@@ -452,7 +452,7 @@ After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.t
 ### Static Analysis Results
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b44074a5-d9dc-4352-96e4-25221ba467e9" width="700" alt="Static analysis results" />
+  <img src="https://github.com/user-attachments/assets/b44074a5-d9dc-4352-96e4-25221ba467e9" width="400" alt="Static analysis results" />
 </p>
 
 ---
