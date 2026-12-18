@@ -34,7 +34,8 @@ When no motion is detected for 15 seconds, the system enters INACTIVE mode, turn
 
 The project also uses FreeRTOS tasks, queues, an event group, and a mutex to manage its operations and communication between tasks.
 
-> **Note:** The system was developed and tested using the Wokwi simulator. No physical hardware was used.
+> [!NOTE]
+> The system was developed and tested using the Wokwi simulator. No physical hardware was used.
 
 ### OLED Display
 
@@ -181,7 +182,8 @@ The project uses the following components in the Wokwi simulation:
 | Rotary Encoder | Allows navigation between display pages. |
 | Buzzer | Provides audible alerts for temperature conditions. |
 
-> **Note:** All components were tested through the Wokwi simulation. No physical hardware was used.
+> [!NOTE]
+> The system was developed and tested using the Wokwi simulator. No physical hardware was used.
 
 <img width="1008" height="437" alt="image" src="https://github.com/user-attachments/assets/68f4899e-9653-434a-a0ff-279dda5e3b74" />
 
@@ -418,7 +420,11 @@ pio test -e native
 
 <text color="success" weight="medium"> Result: 19 out of 19 tests passed.</text>
 
-The tests also check boundary conditions to help detect errors in the system's decision logic.
+### Test Results 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f4e649af-feb7-4d85-b2e2-6b8fdd5e544a" width="900" alt="PlatformIO unit testing results showing all 19 test cases passed" />
+</p>
 
 ---
 
@@ -438,7 +444,13 @@ The first check found **13 minor issues and no defects**:
 | `constVariable` (blank array in `oled_clear()`) | 🔧 Minor issue. The array was not modified. | Added `const` |
 | `unreadVariable` ×2 (in `sensorTask`) | 🔧 Minor issue. The variables were already initialized to zero. | Removed redundant initialization |
 
-After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.txt`). However, the `unusedFunction` check was suppressed, so that category is no longer checked.
+After the fixes, cppcheck reported **No defects found** (`docs/pio-check-after.txt`). However, the `unusedFunction` check was suppressed, so that category was not checked. See [`docs/static-analysis/`](docs/static-analysis/) for the results.
+
+### Static Analysis Results
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b44074a5-d9dc-4352-96e4-25221ba467e9" width="700" alt="Static analysis results" />
+</p>
 
 ---
 
@@ -463,26 +475,16 @@ Functional verification was performed in Wokwi to check if the system behaves as
 
 ---
 
-##  Engineering Decisions
+## Engineering Decisions
 
-The following design choices were made to keep the system organized, responsive, and easier to maintain.
+The following design decisions help keep the system organized, responsive, and easier to maintain.
 
-### Task Separation
-
-The system uses five FreeRTOS tasks, each handling a specific function. This allows sensor readings, motion monitoring, user input, alarm control, and display updates to operate independently.
-
-### Queue-Based Communication
-
-Queues are used to pass sensor readings and user input between tasks. This helps tasks share information without directly depending on each other's operations.
-
-### Event Group
-
-An event group is used to share system status, such as motion detection, ACTIVE/INACTIVE state, and alarm status. This allows different tasks to respond to changes in the system.
-
-### Mutex for Serial Output
-
-A mutex protects Serial output when multiple tasks print messages. This helps prevent their output from overlapping or becoming difficult to read.
-
+| Design Decision | Description |
+|---|---|
+| **Task Separation** | Five FreeRTOS tasks handle sensor reading, motion monitoring, user input, alarm control, and display updates independently. |
+| **Queue-Based Communication** | Queues pass sensor readings and user input between tasks, keeping communication organized and reducing direct dependencies. |
+| **Event Group** | Stores shared system status, including motion detection, ACTIVE/INACTIVE state, and alarm status, allowing tasks to respond to system changes. |
+| **Mutex for Serial Output** | Controls access to Serial output when multiple tasks print messages, preventing overlapping logs and keeping them readable. |
 ---
 
 ### Fault Experiments
@@ -495,7 +497,8 @@ Each experiment was intentionally performed in Wokwi to observe how changes affe
 | 2. Increase Task Priority | Raised DisplayTask priority from 1 to 10. | InputTask experienced longer delays during input processing. However, other tasks were not completely blocked because DisplayTask spends time waiting for I2C operations. |
 | 3. Remove Mutex | Removed the mutex from `serialPrintf()`. | No overlapping or corrupted lines appeared during the 30-second test because ESP-IDF already protects individual `printf()` calls. |
 
-> **Note:** The third experiment showed that the mutex was not needed to protect individual print calls. Its purpose was then changed to protect multi-line reports.
+> [!NOTE]
+> The third experiment showed that the mutex was not needed to protect individual print calls. Its purpose was then changed to protect multi-line reports.
 >
 > After each experiment, the original code was restored using the following PowerShell command:
 >
